@@ -88,9 +88,8 @@ export const VENTURES = [
     subtitle: 'SONIC EXPERIMENTATION // 2024',
     description:
       'Cold electric blue aesthetics and stripped-back digital textures pushing into futuristic territory.',
-    // NOTE: atary.jpg in the repo is currently a duplicate of ghaba.jpg — replace that file
-    // with the real ATARY / PRJKTBLUBEAM artwork (same filename) and this fixes itself.
-    image: '/assets/pablo/atary.jpg',
+    // Official PRJKTBLUBEAM cover (Apple Music artwork). Delivered separately as a binary asset.
+    image: '/assets/pablo/prjktblubeam.jpg',
   },
   {
     title: 'Project Meem',
