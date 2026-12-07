@@ -35,14 +35,16 @@ const fadeLate = {
   exit: { opacity: 0, transition: { duration: 0.15 } },
 };
 
-function scrollToHash(hash) {
+function jumpToHash(hash) {
   const el = document.querySelector(hash);
   if (!el) return;
   const lenis = window.__lenis;
   if (lenis) {
-    lenis.scrollTo(el, { duration: 1.35, easing: (t) => 1 - Math.pow(1 - t, 4) });
+    // Instant jump (no visible scrolling), forced through the menu's scroll freeze —
+    // the curtain is still covering the screen while this happens
+    lenis.scrollTo(el, { immediate: true, force: true });
   } else {
-    el.scrollIntoView({ behavior: 'smooth' });
+    window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY);
   }
 }
 
@@ -93,9 +95,10 @@ export default function Navbar() {
 
   const handleMenuLink = (e, href) => {
     e.preventDefault();
+    // Jump to the section instantly while the curtain still covers the screen,
+    // then the curtain lifts and you are already there — no scrolling at all
+    jumpToHash(href);
     setOpen(false);
-    // Let the curtain lift first, then glide to the section underneath it
-    window.setTimeout(() => scrollToHash(href), 480);
   };
 
   return (
