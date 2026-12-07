@@ -57,7 +57,7 @@ export default function HeroSection() {
         >
           <img
             src="/assets/pablo/pablo-hero-cutout.png"
-            alt="Marwan Pablo wearing dark wrap sunglasses and denim jacket"
+            alt="Marwan Pablo in profile wearing wrap sunglasses and a patterned denim jacket"
             className="hero-cutout-img"
           />
         </div>

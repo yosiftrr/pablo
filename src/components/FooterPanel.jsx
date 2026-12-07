@@ -23,7 +23,7 @@ export default function FooterPanel() {
 
           <div className="footer-credits">
             <span>© 2026 MARWAN PABLO ARCHIVE</span>
-            <span>BUILT WITH REACT · LENIS · FRAMER MOTION</span>
+            <span>BUILT BY yosiftrr</span>
             <span>UNOFFICIAL FAN TRIBUTE — NOT AFFILIATED WITH MARWAN PABLO</span>
           </div>
         </div>

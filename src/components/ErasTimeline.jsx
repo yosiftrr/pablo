@@ -25,6 +25,10 @@ export default function ErasTimeline() {
       <div className="eras-sticky tex-pebble-dark">
         <h2 className="eras-header-text">DEFINING ERAS</h2>
 
+        <div className="eras-ghost-year" aria-hidden="true">
+          {ERAS[activeIdx].year}
+        </div>
+
         <div className="eras-track-viewport">
           <motion.div className="eras-track" style={{ x: trackX }}>
             {ERAS.map((era, idx) => {
