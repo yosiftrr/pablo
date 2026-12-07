@@ -11,6 +11,41 @@ const MENU_ITEMS = [
   { label: 'Discography', href: '#footer' },
 ];
 
+const CURTAIN_EASE = [0.76, 0, 0.24, 1];
+
+const linksWrap = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.055, delayChildren: 0.22 } },
+  exit: { transition: { staggerChildren: 0.02 } },
+};
+
+const linkItem = {
+  hidden: { y: 56, opacity: 0 },
+  show: {
+    y: 0,
+    opacity: 1,
+    transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
+  },
+  exit: { y: -24, opacity: 0, transition: { duration: 0.18 } },
+};
+
+const fadeLate = {
+  hidden: { opacity: 0, y: 14 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.45, delay: 0.5, ease: 'easeOut' } },
+  exit: { opacity: 0, transition: { duration: 0.15 } },
+};
+
+function scrollToHash(hash) {
+  const el = document.querySelector(hash);
+  if (!el) return;
+  const lenis = window.__lenis;
+  if (lenis) {
+    lenis.scrollTo(el, { duration: 1.35, easing: (t) => 1 - Math.pow(1 - t, 4) });
+  } else {
+    el.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -40,6 +75,28 @@ export default function Navbar() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  // Freeze the page behind the curtain while the menu is open
+  useEffect(() => {
+    const lenis = window.__lenis;
+    if (open) {
+      if (lenis) lenis.stop();
+      document.body.style.overflow = 'hidden';
+    } else {
+      if (lenis) lenis.start();
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [open ]);
+
+  const handleMenuLink = (e, href) => {
+    e.preventDefault();
+    setOpen(false);
+    // Let the curtain lift first, then glide to the section underneath it
+    window.setTimeout(() => scrollToHash(href), 480);
+  };
 
   return (
     <>
@@ -76,25 +133,31 @@ export default function Navbar() {
             role="dialog"
             aria-label="Menu"
             className="menu-modal tex-pebble-dark"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ y: '-100%' }}
+            animate={{ y: '0%', transition: { duration: 0.65, ease: CURTAIN_EASE } }}
+            exit={{ y: '-100%', transition: { duration: 0.55, ease: CURTAIN_EASE } }}
           >
-            <div className="menu-links-wrap">
+            <motion.div
+              className="menu-links-wrap"
+              variants={linksWrap}
+              initial="hidden"
+              animate="show"
+              exit="exit"
+            >
               {MENU_ITEMS.map((item, idx) => (
-                <a
+                <motion.a
                   key={item.label}
                   href={item.href}
+                  variants={linkItem}
                   className={`menu-link ${idx === 0 ? 'is-active' : ''}`}
-                  onClick={() => setOpen(false)}
+                  onClick={(e) => handleMenuLink(e, item.href)}
                 >
                   {item.label}
-                </a>
+                </motion.a>
               ))}
-            </div>
+            </motion.div>
 
-            <div>
+            <motion.div variants={fadeLate} initial="hidden" animate="show" exit="exit">
               <div className="menu-socials">
                 <a href="https://www.instagram.com/marwanpablo_/" target="_blank" rel="noreferrer">
                   Instagram
@@ -110,7 +173,7 @@ export default function Navbar() {
                 <span>© 2026 MARWAN PABLO · QUALITY CLIQUE</span>
                 <span>ALEXANDRIA, EGYPT</span>
               </div>
-            </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
