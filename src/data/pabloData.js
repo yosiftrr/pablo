@@ -34,10 +34,11 @@ export const ERAS = [
   {
     year: '2021',
     title: 'GHABA // CTRL',
-    subtitle: 'HISTORIC COMEBACK EP',
+    subtitle: 'THE COMEBACK // CTRL EP',
     image: '/assets/pablo/ghaba.jpg',
     videoId: 'V-GkBOk2DZg',
-    description: 'Returned after one year of silence, shattering regional streaming records on day one.',
+    description:
+      'Returned on 25 Feb 2021 after a year away — Ghaba passed 4M views in 24 hours, and the CTRL EP (Ghaba, Don, CTRL, El Hob Fein, ATARY) followed on 29 Mar 2021.',
   },
   {
     year: '2022',
@@ -50,18 +51,20 @@ export const ERAS = [
   {
     year: '2023',
     title: 'LAST PIECE OF ART',
-    subtitle: 'EL MABDA2 // 12-TRACK ALBUM',
+    subtitle: 'EL MABDA2 // HIS ONLY STUDIO ALBUM',
     image: '/assets/pablo/el-mabda2.jpg',
     videoId: 'UH2G9XqQE3Q',
-    description: 'A landmark conceptual album featuring El Mabda2, Matafetch, and Lelly Yah.',
+    description:
+      'Released 27 Nov 2023 — a 12-track conceptual album (El Mabda2, Matafetch, Lelly Yah, AMAN and more) and still his only studio album.',
   },
   {
     year: '2024–26',
-    title: 'SYMPHONIC & ٥ نظام',
-    subtitle: 'PRJKTBLUBEAM · EN7RAF · SHOFT KALAM',
+    title: 'BLUBEAM → 5 NZAM',
+    subtitle: 'PRJKTBLUBEAM · 7OB & KASHAT · EN7RAF',
     image: '/assets/pablo/symphonic.jpg',
     videoId: 'NEmwgUoxZ1c',
-    description: 'Orchestral Cairo concerts, BONO (EN7RAF), and the 2026 chart-topping 5 Nezam era.',
+    description:
+      'PRJKTBLUBEAM (2024), the joint 7OB & KASHAT EP with Abyusif, EN7RAF (2025), Red Bull Symphonic in Cairo, and 5 NZAM (2026) — the restless current era.',
   },
 ];
 
@@ -85,7 +88,16 @@ export const VENTURES = [
     subtitle: 'SONIC EXPERIMENTATION // 2024',
     description:
       'Cold electric blue aesthetics and stripped-back digital textures pushing into futuristic territory.',
+    // NOTE: atary.jpg in the repo is currently a duplicate of ghaba.jpg — replace that file
+    // with the real ATARY / PRJKTBLUBEAM artwork (same filename) and this fixes itself.
     image: '/assets/pablo/atary.jpg',
+  },
+  {
+    title: 'Project Meem',
+    subtitle: 'WITH MARWAN MOUSSA // MAY 2025',
+    description:
+      'A landmark link-up with Marwan Moussa at Cairo Festival City — two generations of Egyptian rap sharing one stage.',
+    image: '/assets/pablo/barbary.jpg',
   },
   {
     title: 'The Last Piece of Art',
@@ -95,10 +107,10 @@ export const VENTURES = [
     image: '/assets/pablo/el-mabda2.jpg',
   },
   {
-    title: 'EN7RAF & ٥ نظام',
-    subtitle: 'BONO · SHOFT KALAM // 2025–2026',
+    title: 'EN7RAF & 5 NZAM',
+    subtitle: 'BONO · AURA · LEMAZA // 2025–2026',
     description:
-      'Pushing Arabic rap into uncharted sonic territory alongside Lege-Cy and Hatem.',
+      'EN7RAF (Apr 2025) and 5 NZAM (Apr 2026) pushing Arabic rap into uncharted sonic territory — plus Shoft Kalam with Lege-Cy (Jul 2026).',
     image: '/assets/pablo/shoft-kalam.jpg',
   },
 ];
@@ -145,7 +157,7 @@ export const ACCORDION_STRIPS = [
     title: 'BONO',
     subtitle: '2025 — EN7RAF Era',
     description:
-      'Sleek modern trap aesthetics marking Marwan Pablo’s latest evolution in sound and visuals.',
+      'The EN7RAF era opener — sleek modern trap aesthetics marking Marwan Pablo’s latest evolution in sound and visuals.',
     image: '/assets/pablo/bono.jpg',
     link: 'https://www.youtube.com/watch?v=HYJoodnyCFc',
   },

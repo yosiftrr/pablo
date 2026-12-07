@@ -96,13 +96,13 @@ export default function Navbar() {
 
             <div>
               <div className="menu-socials">
-                <a href="https://www.instagram.com/marwanpablo/" target="_blank" rel="noreferrer">
+                <a href="https://www.instagram.com/marwanpablo_/" target="_blank" rel="noreferrer">
                   Instagram
                 </a>
-                <a href="https://www.youtube.com/@MarwanPablo" target="_blank" rel="noreferrer">
+                <a href="https://www.youtube.com/@marwanpablo" target="_blank" rel="noreferrer">
                   YouTube
                 </a>
-                <a href="https://open.spotify.com/artist/6t4xK0R3nL7M4gQ2J1H0nF" target="_blank" rel="noreferrer">
+                <a href="https://open.spotify.com/artist/56chSp36PsMhpQvUn1kdR3" target="_blank" rel="noreferrer">
                   Spotify
                 </a>
               </div>

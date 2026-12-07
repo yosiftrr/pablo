@@ -14,7 +14,7 @@ export default function AudioPlayerDock() {
     if (!win) return;
     win.postMessage(
       JSON.stringify({ event: 'command', func, args }),
-      '*'
+      'https://www.youtube.com'
     );
   };
 

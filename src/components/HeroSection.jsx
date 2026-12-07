@@ -70,12 +70,13 @@ export default function HeroSection() {
               <img src="/assets/pablo/el-gemeza.jpg" alt="Marwan Pablo El Gemeza artwork" />
             </a>
             <p className="hero-blurb">
-              Alexandria, 2017 — From early underground beats as Dama to rewriting Arabic trap with
-              El Gemeza and Ghaba.
+              Alexandria, 2015 — Started out as Dama before re-emerging as Marwan Pablo in late
+              2017 and rewriting Arabic trap with El Gemeza and Ghaba.
             </p>
           </div>
 
           <div className="hero-corner-right">
+            <span className="unofficial-badge">Unofficial Tribute Archive</span>
             <span className="hero-signature">Marwan Pablo</span>
             <p className="hero-blurb">
               Born in Alexandria, Egypt. Widely recognized as the Egyptian Godfather of Trap,
