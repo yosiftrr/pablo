@@ -576,7 +576,7 @@ body {
 .eras-section {
   position: relative;
   z-index: 5;
-  height: 480svh;
+  height: 380svh;
   margin-top: 0;
 }
 
@@ -733,8 +733,8 @@ body {
 .story-section {
   position: relative;
   z-index: 6;
-  min-height: 150svh;
-  padding: 120px var(--gutter);
+  min-height: 100svh;
+  padding: 100px var(--gutter);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -812,7 +812,7 @@ body {
 .ventures-section {
   position: relative;
   z-index: 7;
-  height: 360svh;
+  height: 240svh;
 }
 
 .ventures-sticky {
@@ -851,7 +851,6 @@ body {
 
 .venture-polaroid {
   width: clamp(240px, 28vw, 340px);
-  transform: rotate(-3deg);
 }
 
 .ventures-hud {
@@ -1188,4 +1187,102 @@ body {
   border: 1px solid rgba(11, 18, 32, 0.4);
   border-radius: 999px;
   color: rgba(11, 18, 32, 0.85);
+}
+
+/* Ventures stage fill: progress, index, thumbnail rail */
+.ventures-progress {
+  position: absolute;
+  top: 84px;
+  left: var(--gutter);
+  right: var(--gutter);
+  height: 2px;
+  background: rgba(241, 245, 249, 0.12);
+  z-index: 3;
+}
+
+.ventures-progress-fill {
+  height: 100%;
+  background: var(--accent-bright);
+  transform-origin: left center;
+}
+
+.venture-index {
+  position: absolute;
+  top: 96px;
+  left: var(--gutter);
+  z-index: 1;
+  font-family: var(--font-heading);
+  line-height: 0.8;
+  pointer-events: none;
+  user-select: none;
+}
+
+.venture-index-current {
+  font-size: clamp(5rem, 11vw, 9.5rem);
+  color: rgba(56, 189, 248, 0.16);
+}
+
+.venture-index-total {
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  color: rgba(241, 245, 249, 0.28);
+}
+
+.venture-thumbs {
+  position: absolute;
+  right: var(--gutter);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.venture-thumb {
+  width: 46px;
+  height: 58px;
+  padding: 3px;
+  background: var(--tint-3);
+  border: 1px solid transparent;
+  border-radius: 3px;
+  cursor: pointer;
+  opacity: 0.5;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+  transition: opacity 220ms ease, transform 220ms ease, border-color 220ms ease;
+}
+
+.venture-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 1px;
+}
+
+.venture-thumb:hover {
+  opacity: 0.85;
+}
+
+.venture-thumb.is-active {
+  opacity: 1;
+  border-color: var(--accent-bright);
+  transform: scale(1.1);
+}
+
+@media (max-width: 960px) {
+  .venture-index-current {
+    font-size: 4.2rem;
+  }
+
+  .venture-thumbs {
+    flex-direction: row;
+    top: 96px;
+    right: var(--gutter);
+    transform: none;
+  }
+
+  .venture-thumb {
+    width: 34px;
+    height: 43px;
+  }
 }
