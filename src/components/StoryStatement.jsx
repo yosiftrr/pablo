@@ -1,21 +1,27 @@
-import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
+
+const fanContainer = {
+  hidden: {},
+  show: {
+    transition: { staggerChildren: 0.14, delayChildren: 0.1 },
+  },
+};
+
+const fanCard = (rotate) => ({
+  hidden: { opacity: 0, y: 90, rotate: 0, scale: 0.92 },
+  show: {
+    opacity: 1,
+    y: 0,
+    rotate,
+    scale: 1,
+    transition: { type: 'spring', stiffness: 90, damping: 16, mass: 0.9 },
+  },
+});
 
 export default function StoryStatement() {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start end', 'end start'],
-  });
-
-  const leftRotate = useTransform(scrollYProgress, [0.2, 0.7], [-12, -6]);
-  const rightRotate = useTransform(scrollYProgress, [0.2, 0.7], [12, 6]);
-  const fanY = useTransform(scrollYProgress, [0.15, 0.65], [60, 0]);
-
   return (
     <section
       id="about"
-      ref={ref}
       aria-label="From Alexandria to every arena, the sound stays unfiltered"
       className="story-section tex-pebble-dark"
     >
@@ -33,16 +39,32 @@ export default function StoryStatement() {
           personal reinvention into the blueprint of modern Egyptian hip-hop.
         </p>
 
-        <motion.div className="story-polaroids" style={{ y: fanY }}>
-          <motion.div className="polaroid-card story-polaroid-item" style={{ rotate: leftRotate }}>
+        <motion.div
+          className="story-polaroids"
+          variants={fanContainer}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.45 }}
+        >
+          <motion.div
+            className="polaroid-card story-polaroid-item"
+            variants={fanCard(-7)}
+          >
             <img src="/assets/pablo/el-gemeza.jpg" alt="El Gemeza era" />
             <p className="polaroid-caption">EL GEMEZA // 2019</p>
           </motion.div>
-          <div className="polaroid-card story-polaroid-item" style={{ zIndex: 2 }}>
+          <motion.div
+            className="polaroid-card story-polaroid-item"
+            style={{ zIndex: 2 }}
+            variants={fanCard(0)}
+          >
             <img src="/assets/pablo/symphonic.jpg" alt="Red Bull Symphonic Cairo" />
             <p className="polaroid-caption">SYMPHONIC // CAIRO</p>
-          </div>
-          <motion.div className="polaroid-card story-polaroid-item" style={{ rotate: rightRotate }}>
+          </motion.div>
+          <motion.div
+            className="polaroid-card story-polaroid-item"
+            variants={fanCard(7)}
+          >
             <img src="/assets/pablo/barbary.jpg" alt="Barbary era" />
             <p className="polaroid-caption">BARBARY // 2022</p>
           </motion.div>

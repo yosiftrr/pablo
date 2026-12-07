@@ -1022,7 +1022,18 @@ body {
   display: flex;
   gap: 24px;
   width: max-content;
-  animation: marquee-horizontal 75s linear infinite;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  will-change: transform;
+}
+
+.polaroid-marquee-track.is-dragging {
+  cursor: grabbing;
+}
+
+.polaroid-marquee-track img {
+  pointer-events: none;
 }
 
 .marquee-polaroid-item {

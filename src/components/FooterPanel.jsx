@@ -40,7 +40,7 @@ export default function FooterPanel() {
 
       {/* Right Stage Photo Strip */}
       <div className="footer-right-strip">
-        <img src="/assets/pablo/symphonic.jpg" alt="Marwan Pablo live at Red Bull Symphonic Cairo" />
+        <img src="/assets/pablo/pablo-live-sepia.jpg" alt="Marwan Pablo performing live on stage" />
       </div>
     </footer>
   );
