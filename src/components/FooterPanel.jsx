@@ -14,7 +14,7 @@ export default function FooterPanel() {
 
         <div>
           <div className="footer-thumb-row">
-            <img src="/assets/pablo/ghaba.jpg" alt="Marwan Pablo portrait" />
+            <img src={`${import.meta.env.BASE_URL}assets/pablo/ghaba.jpg`} alt="Marwan Pablo portrait" />
             <div>
               <strong style={{ display: 'block', fontSize: '0.88rem' }}>MARWAN PABLO</strong>
               <span style={{ fontSize: '0.75rem', opacity: 0.7 }}>Quality Clique // Alexandria</span>
@@ -40,7 +40,7 @@ export default function FooterPanel() {
 
       {/* Right Stage Photo Strip */}
       <div className="footer-right-strip">
-        <img src="/assets/pablo/pablo-live-sepia.jpg" alt="Marwan Pablo performing live on stage" />
+        <img src={`${import.meta.env.BASE_URL}assets/pablo/pablo-live-sepia.jpg`} alt="Marwan Pablo performing live on stage" />
       </div>
     </footer>
   );

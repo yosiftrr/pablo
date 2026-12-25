@@ -50,7 +50,7 @@ export default function StoryStatement() {
             className="polaroid-card story-polaroid-item"
             variants={fanCard(-7)}
           >
-            <img src="/assets/pablo/el-gemeza.jpg" alt="El Gemeza era" />
+            <img src={`${import.meta.env.BASE_URL}assets/pablo/el-gemeza.jpg`} alt="El Gemeza era" />
             <p className="polaroid-caption">EL GEMEZA // 2019</p>
           </motion.div>
           <motion.div
@@ -58,14 +58,14 @@ export default function StoryStatement() {
             style={{ zIndex: 2 }}
             variants={fanCard(0)}
           >
-            <img src="/assets/pablo/symphonic.jpg" alt="Red Bull Symphonic Cairo" />
+            <img src={`${import.meta.env.BASE_URL}assets/pablo/symphonic.jpg`} alt="Red Bull Symphonic Cairo" />
             <p className="polaroid-caption">SYMPHONIC // CAIRO</p>
           </motion.div>
           <motion.div
             className="polaroid-card story-polaroid-item"
             variants={fanCard(7)}
           >
-            <img src="/assets/pablo/barbary.jpg" alt="Barbary era" />
+            <img src={`${import.meta.env.BASE_URL}assets/pablo/barbary.jpg`} alt="Barbary era" />
             <p className="polaroid-caption">BARBARY // 2022</p>
           </motion.div>
         </motion.div>

@@ -45,7 +45,7 @@ export default function ErasTimeline() {
                         <iframe
                           src={`https://www.youtube.com/embed/${era.videoId}?autoplay=1`}
                           title={`${era.title} official video`}
-                          allow="autoplay; encrypted-media; picture-in-picture"
+                          allow=`}autoplay; encrypted-media; picture-in-picture"
                           allowFullScreen
                         />
                       ) : (

@@ -56,7 +56,7 @@ export default function HeroSection() {
           }}
         >
           <img
-            src="/assets/pablo/pablo-hero-cutout.png"
+            src={`${import.meta.env.BASE_URL}assets/pablo/pablo-hero-cutout.png`}
             alt="Marwan Pablo in profile wearing wrap sunglasses and a patterned denim jacket"
             className="hero-cutout-img"
           />
@@ -67,7 +67,7 @@ export default function HeroSection() {
         <div className="hero-corner-row">
           <div className="hero-corner-left">
             <a href="#gallery" className="cobalt-mini-card" aria-label="Jump to Defining Eras">
-              <img src="/assets/pablo/el-gemeza.jpg" alt="Marwan Pablo El Gemeza artwork" />
+              <img src={`${import.meta.env.BASE_URL}assets/pablo/el-gemeza.jpg`} alt="Marwan Pablo El Gemeza artwork" />
             </a>
             <p className="hero-blurb">
               Alexandria, 2015 — Started out as Dama before re-emerging as Marwan Pablo in late
