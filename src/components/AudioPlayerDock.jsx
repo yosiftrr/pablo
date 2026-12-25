@@ -81,6 +81,21 @@ export default function AudioPlayerDock() {
     };
   }, []);
 
+  // Reels take over the sound: stop BONO as soon as a reel plays.
+  useEffect(() => {
+    const stopForReels = () => {
+      wantPlayRef.current = false;
+      const player = playerRef.current;
+      if (player && readyRef.current) {
+        player.mute();
+        player.pauseVideo();
+      }
+      setIsPlaying(false);
+    };
+    window.addEventListener('pablo:reels-playing', stopForReels);
+    return () => window.removeEventListener('pablo:reels-playing', stopForReels);
+  }, []);
+
   const toggleAudio = () => {
     const player = playerRef.current;
     if (isPlaying) {

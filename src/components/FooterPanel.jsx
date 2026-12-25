@@ -1,3 +1,5 @@
+import ReelsPlayer from './ReelsPlayer';
+
 export default function FooterPanel() {
   return (
     <footer id="footer" aria-label="Footer" className="footer-panel tex-pebble-dark">
@@ -38,9 +40,9 @@ export default function FooterPanel() {
         </a>
       </div>
 
-      {/* Right Stage Photo Strip */}
+      {/* Right Stage: TikTok-style reels player */}
       <div className="footer-right-strip">
-        <img src={`${import.meta.env.BASE_URL}assets/pablo/pablo-live-sepia.jpg`} alt="Marwan Pablo performing live on stage" />
+        <ReelsPlayer />
       </div>
     </footer>
   );
