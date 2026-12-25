@@ -41,8 +41,14 @@ export default function ReelsPlayer() {
   const togglePlay = () => {
     const video = videoRef.current;
     if (!video) return;
-    if (video.paused) video.play().catch(() => {});
-    else video.pause();
+    if (video.paused) {
+      video.play().catch(() => {
+        // Browser blocked sound-on playback: fall back to muted play.
+        video.muted = true;
+        setMuted(true);
+        video.play().catch(() => {});
+      });
+    } else video.pause();
   };
 
   const toggleLike = () =>
