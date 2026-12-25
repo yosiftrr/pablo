@@ -1340,3 +1340,54 @@ body {
 .reels-controls button small{font-size:10px;font-weight:700;margin-top:1px}
 .reels-controls button.is-liked{color:#fe2c55;border-color:rgba(254,44,85,.6)}
 @media (max-width:900px){.reels-player{min-height:560px}}
+
+/* Phone layout fixes — desktop untouched */
+@media (max-width: 640px) {
+  :root { --gutter: 18px; }
+
+  /* Hero: text corners were stacking over the portrait */
+  .hero-stage { min-height: 100svh; }
+  .marquee-row { font-size: 30svh; }
+  .hero-cutout-wrapper { width: min(88vw, 52svh); }
+  .hero-corners { padding-bottom: 18px; }
+  .hero-corner-row { flex-direction: column; align-items: stretch; gap: 10px; }
+  .hero-corner-left { display: none; }
+  .hero-corner-right { max-width: none; align-items: flex-start; text-align: left; gap: 6px; }
+  .hero-signature { font-size: 2rem; }
+  .hero-blurb { display: none; }
+  .nav-wordmark { font-size: 1rem; letter-spacing: 0.18em; }
+
+  /* BONO dock: bottom-left, compact, never over content centre */
+  .audio-dock { top: auto; bottom: 16px; left: 14px; transform: none; }
+  .audio-dock-btn { padding: 8px 14px 8px 12px; }
+
+  /* Eras: one card per screen, ruler years fit */
+  .eras-header-text { font-size: 3rem; }
+  .era-card-wrap { width: 72vw; }
+  .eras-track { padding-inline: 14vw 14vw; gap: 20px; }
+  .eras-ruler { padding-inline: 10px; }
+  .ruler-year { font-size: 0.95rem; }
+  .eras-ghost-year { font-size: 11rem; }
+
+  /* Story polaroids + statement */
+  .story-statement { font-size: 2rem; }
+  .polaroid-card { width: 150px; }
+
+  /* Ventures */
+  .venture-polaroid { width: min(78vw, 320px); }
+  .ventures-hud { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .venture-info-title { font-size: 2rem; }
+
+  /* Accordion + marquee */
+  .accordion-heading { font-size: 2.4rem; }
+  .marquee-headline { font-size: 2.2rem; }
+  .marquee-polaroid-item { width: 170px; }
+
+  /* Footer + reels */
+  .footer-panel { padding: 14px; gap: 18px; min-height: 0; }
+  .footer-headline { font-size: 2.6rem; }
+  .footer-scribble { font-size: 2.2rem; }
+  .footer-right-strip { height: 72svh; }
+  .reels-player { min-height: 0; height: 100%; }
+  .footer-nav-list { font-size: 1.6rem; }
+}
