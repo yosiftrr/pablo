@@ -73,7 +73,9 @@ export default function ReelsPlayer() {
         onPause={() => setPlaying(false)}
         aria-label="Marwan Pablo edit reel"
       />
-      {!playing && <span className="reels-play-hint" aria-hidden="true">▶</span>}
+      {!playing && (
+        <button type="button" className="reels-play-hint" onClick={togglePlay} aria-label="Play reel">▶</button>
+      )}
       <span className="reels-count">{index + 1} / {REELS.length}</span>
 
       <div className="reels-controls">
