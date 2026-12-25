@@ -28,7 +28,7 @@ export default function ReelsPlayer() {
         if (entry.isIntersecting) video.play().catch(() => {});
         else video.pause();
       },
-      { threshold: 0.35 },
+      { threshold: 0.05 },
     );
     io.observe(video);
     return () => io.disconnect();
@@ -67,7 +67,7 @@ export default function ReelsPlayer() {
         muted={muted}
         loop
         playsInline
-        preload="metadata"
+        preload="auto"
         onClick={togglePlay}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
