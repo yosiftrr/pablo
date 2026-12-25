@@ -413,7 +413,6 @@ body {
   height: 100%;
   object-fit: contain;
   display: block;
-  filter: drop-shadow(0 28px 44px rgba(11, 18, 32, 0.34));
 }
 
 /* Side-Docked BONO Audio Toggle */
